@@ -44,14 +44,34 @@ const TABELAS = {
     precos: {
       'camiseta':        [30, 35, 40, 45],
       'camiseta-longa':  [35, 40, 45, 50],
-      'bermuda-tactel':  [35, 38, 45, 50],
-      'bermuda-helanca': [35, 38, 45, 50],
-      'short-saia':      [40, 45, 50, 55],
-      'short-ciclista':  [35, 38, 45, 50],
-      'calca-tactel':    [40, 45, 50, 60],
-      'calca-helanca':   [40, 45, 50, 60],
-      'calca-flanelada': [50, 55, 60, 75],
-      'blusa-flanelada': [70, 75, 80, 90]
+      'bermuda-tactel':  [35, 40, 48, 58],
+      'bermuda-helanca': [35, 40, 48, 58],
+      'short-saia':      [35, 45, 0, 0],
+      'short-ciclista':  [35, 40, 48, 58],
+      'calca-tactel':    [38, 48, 58, 68],
+      'calca-helanca':   [38, 48, 58, 68],
+      'calca-flanelada': [48, 58, 68, 78],
+      'calca-moletom':   [58, 68, 78, 88],
+      'legging':         [48, 58, 68, 78],
+      'blusa-flanelada': [60, 75, 85, 95],
+      'blusa-moletom':   [70, 85, 95, 105]
+    }
+  },
+  // Candelária, Matarazzo, Naked e Sesi: só do 12 para cima
+  a_partir_do_12: {
+    grupos: [['12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
+    precos: {
+      'camiseta':        [35, 40, 45],
+      'camiseta-longa':  [40, 45, 50],
+      'bermuda-tactel':  [45, 50, 60],
+      'bermuda-helanca': [45, 50, 60],
+      'short-ciclista':  [45, 55, 65],
+      'calca-tactel':    [55, 65, 75],
+      'calca-helanca':   [55, 65, 75],
+      'calca-flanelada': [65, 75, 85],
+      'calca-moletom':   false,
+      'legging':         [65, 75, 85],
+      'blusa-moletom':   false
     }
   },
   homera_ildete: {
@@ -101,17 +121,17 @@ const TABELAS = {
 // As escolas com cor usam os tecidos da tabela daquela cor.
 // naoTem: peças que a escola não usa. Exemplo: naoTem: ['short-saia']
 const ESCOLAS = [
-  { id: 'candelaria',     nome: 'Candelária',         tabela: 'fundamental',   cor: null, propria: true, malha: 'PV', estampa: 'silk', tom: '#16264f', visual: 'Azul-marinho', tactel: 'azul-marinho com uma listra laranja, dois bolsos e logo na coxa', helanca: 'logo na coxa, sem listra', suplex: 'logo na coxa, sem listra', naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
+  { id: 'candelaria',     nome: 'Candelária',         tabela: 'a_partir_do_12',   cor: null, propria: true, malha: 'PV', estampa: 'silk', tom: '#16264f', visual: 'Azul-marinho', tactel: 'azul-marinho com uma listra laranja, dois bolsos e logo na coxa', helanca: 'logo na coxa, sem listra', suplex: 'logo na coxa, sem listra', naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
   { id: 'homera',         nome: 'Homera',             tabela: 'homera_ildete', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com faixa azul-céu e duas listras brancas', tactel: 'azul-marinho com faixa azul-céu e duas listras brancas, logo na coxa e dois bolsos', helanca: 'azul-marinho com faixa azul-céu e duas listras brancas, logo na coxa e dois bolsos', suplex: 'faixa azul-céu e duas listras brancas, logo na coxa, sem bolso', naoTem: [] },
   { id: 'ildete',         nome: 'Ildete',             tabela: 'homera_ildete', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com uma listra vermelha', tactel: 'azul-marinho com uma listra vermelha, logo na coxa e dois bolsos', helanca: 'azul-marinho com uma listra vermelha, logo na coxa e dois bolsos', suplex: 'listra vermelha, logo na coxa, sem bolso', naoTem: [] },
   { id: 'luzia-levina',   nome: 'Luzia Levina',       tabela: 'fundamental',   cor: 'azul-marinho', malha: 'PP', estampa: 'sublimação', naoTem: [] },
   { id: 'malba',          nome: 'Malba',              tabela: 'fundamental',   cor: null, propria: true, malha: 'PV', estampa: 'DTF', tom: '#6b1a2b', visual: 'Bordô com listra branca', tactel: 'bordô com listra branca e dois bolsos', helanca: 'bordô com listra branca e dois bolsos', suplex: 'bordô com listra branca, sem bolso', naoTem: [] },
   { id: 'maria-de-melo',  nome: 'Maria de Melo',      tabela: 'fundamental',   cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com listra branca', tactel: 'azul-marinho com listra branca e logo', helanca: 'azul-marinho com listra branca e logo', naoTem: [] },
   { id: 'maria-gomide',   nome: 'Maria Gomide',       tabela: 'fundamental',   cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com listra branca', tactel: 'azul-marinho com listra branca e dois bolsos', helanca: 'azul-marinho com listra branca e dois bolsos', naoTem: [] },
-  { id: 'matarazzo',      nome: 'Matarazzo',          tabela: 'fundamental',   cor: null, malha: 'PV', estampa: 'silk', naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
-  { id: 'naked',          nome: 'Naked',              tabela: 'fundamental',   cor: null, malha: 'PV', estampa: 'DTF', naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
+  { id: 'matarazzo',      nome: 'Matarazzo',          tabela: 'a_partir_do_12',   cor: null, malha: 'PV', estampa: 'silk', naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
+  { id: 'naked',          nome: 'Naked',              tabela: 'a_partir_do_12',   cor: null, malha: 'PV', estampa: 'DTF', naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
   { id: 'norma',          nome: 'Norma',              tabela: 'fundamental',   cor: 'azul-marinho', malha: 'PP', estampa: 'sublimação', naoTem: [] },
-  { id: 'sesi',           nome: 'Sesi',               tabela: 'fundamental',   cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tactel: '', helanca: '', naoTem: ['blusa-flanelada'] },
+  { id: 'sesi',           nome: 'Sesi',               tabela: 'a_partir_do_12',   cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tactel: '', helanca: '', naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
   { id: 'angela-castro',  nome: 'Angela de Castro',   tabela: 'pre',           cor: 'vermelho', malha: 'PP', estampa: 'sublimação', naoTem: [] },
   { id: 'anjela-maria',   nome: 'Anjela Maria',       tabela: 'pre',           cor: 'vermelho', malha: 'PP', estampa: 'sublimação', naoTem: [] },
   { id: 'cecoi-ame',      nome: 'Cecoi Ame',          tabela: 'pre',           cor: 'vermelho', malha: 'PP', estampa: 'sublimação', naoTem: [] },
