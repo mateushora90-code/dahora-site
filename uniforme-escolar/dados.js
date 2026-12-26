@@ -1,0 +1,111 @@
+// DADOS DA LOJA: para mudar preço, escola ou foto, mexa só neste arquivo.
+const LOJA = {
+  teste: true, // mude para false quando a página for para o ar
+  whatsapp: '5512988319131',
+  telefone: '(12) 98831-9131',
+  endereco: 'Av. Eliane Barbiere Soares, 459, Jd. Morumbi',
+  tabela: '2026',
+  parcelas: 3,
+  parcelaAcimaDe: 150
+};
+
+// desc: texto que o cliente lê ao abrir a peça.
+// precoDe: usa o preço de outra peça. exige: só aparece se a escola tiver essas peças.
+const PECAS = [
+  { id: 'camiseta',        nome: 'Camiseta',             desc: 'Camiseta de manga curta do uniforme da escola.' },
+  { id: 'camiseta-longa',  nome: 'Camiseta manga longa', desc: 'Camiseta de manga comprida do uniforme da escola.' },
+  { id: 'bermuda',         nome: 'Bermuda',              desc: 'Bermuda do uniforme escolar.' },
+  { id: 'short-saia',      nome: 'Short saia',           desc: 'Saia por fora com short por baixo.' },
+  { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo, modelo feminino.', precoDe: 'bermuda', exige: ['bermuda', 'short-saia'] },
+  { id: 'calca',           nome: 'Calça sem forro',      desc: 'Calça mais leve, sem forro por dentro.' },
+  { id: 'calca-flanelada', nome: 'Calça flanelada',      desc: 'Calça mais quente, flanelada por dentro.' },
+  { id: 'blusa-flanelada', nome: 'Blusa flanelada',      desc: 'Blusa de frio, flanelada por dentro.' }
+];
+
+const CORES = {
+  'vermelho':     { nome: 'vermelho',     hex: '#c8202b' },
+  'azul-marinho': { nome: 'azul-marinho', hex: '#16264f' }
+};
+
+// Cada preço fica na mesma ordem dos grupos de tamanho.
+const TABELAS = {
+  fundamental: {
+    grupos: [['6','8','10'], ['12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
+    precos: {
+      'camiseta':        [30, 35, 40, 45],
+      'camiseta-longa':  [35, 40, 45, 50],
+      'bermuda':         [35, 38, 45, 50],
+      'short-saia':      [40, 45, 50, 55],
+      'calca':           [40, 45, 50, 60],
+      'calca-flanelada': [50, 55, 60, 75],
+      'blusa-flanelada': [70, 75, 80, 90]
+    }
+  },
+  homera_ildete: {
+    grupos: [['6','8','10'], ['12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
+    precos: {
+      'camiseta':        [30, 35, 40, 45],
+      'camiseta-longa':  [35, 40, 45, 50],
+      'bermuda':         [40, 45, 50, 60],
+      'short-saia':      [45, 50, 55, 65],
+      'calca':           [50, 55, 60, 70],
+      'calca-flanelada': [55, 65, 75, 80],
+      'blusa-flanelada': [75, 80, 85, 95]
+    }
+  },
+  pre: {
+    grupos: [['1','2','3','4','6'], ['8','10'], ['12','14']],
+    precos: {
+      'camiseta':        [20, 25, 30],
+      'camiseta-longa':  [25, 30, 35],
+      'bermuda':         [25, 30, 35],
+      'short-saia':      [30, 35, 40],
+      'calca':           [30, 35, 40],
+      'calca-flanelada': [40, 45, 50],
+      'blusa-flanelada': [50, 57, 64]
+    }
+  }
+};
+
+// cor: cor das bermudas, shorts, calças e blusas da escola ('vermelho' ou 'azul-marinho').
+// Com a cor marcada, a escola usa as mesmas fotos da tabela daquela cor.
+// propria: true quando bermudas, shorts, calças e blusas são personalizadas, só daquela escola.
+// tem: peça que a escola tem mesmo fugindo da regra 'exige'.
+// naoTem: peças que a escola não usa. Exemplo: naoTem: ['short-saia']
+const ESCOLAS = [
+  { id: 'candelaria',     nome: 'Candelária',         tabela: 'fundamental',   cor: null, propria: true, naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
+  { id: 'homera',         nome: 'Homera',             tabela: 'homera_ildete', cor: null, propria: true, naoTem: [] },
+  { id: 'ildete',         nome: 'Ildete',             tabela: 'homera_ildete', cor: null, propria: true, naoTem: [] },
+  { id: 'luzia-levina',   nome: 'Luzia Levina',       tabela: 'fundamental',   cor: 'azul-marinho', naoTem: [] },
+  { id: 'malba',          nome: 'Malba',              tabela: 'fundamental',   cor: null, propria: true, naoTem: [] },
+  { id: 'maria-de-melo',  nome: 'Maria de Melo',      tabela: 'fundamental',   cor: null, propria: true, naoTem: [] },
+  { id: 'maria-gomide',   nome: 'Maria Gomide',       tabela: 'fundamental',   cor: null, propria: true, naoTem: [] },
+  { id: 'matarazzo',      nome: 'Matarazzo',          tabela: 'fundamental',   cor: null, naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
+  { id: 'naked',          nome: 'Naked',              tabela: 'fundamental',   cor: null, naoTem: ['bermuda', 'short-saia', 'calca', 'calca-flanelada', 'blusa-flanelada'] },
+  { id: 'norma',          nome: 'Norma',              tabela: 'fundamental',   cor: 'azul-marinho', naoTem: [] },
+  { id: 'sesi',           nome: 'Sesi',               tabela: 'fundamental',   cor: null, propria: true, naoTem: ['blusa-flanelada'] },
+  { id: 'angela-castro',  nome: 'Angela de Castro',   tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'anjela-maria',   nome: 'Anjela Maria',       tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'cecoi-ame',      nome: 'Cecoi Ame',          tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'joao-lopes',     nome: 'João Lopes',         tabela: 'pre',           cor: 'azul-marinho', naoTem: [] },
+  { id: 'maria-clara',    nome: 'Maria Clara',        tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'marilda',        nome: 'Marilda Montemor',   tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'mei-mei',        nome: 'Mei Mei',            tabela: 'pre',           cor: null, propria: true, naoTem: [] },
+  { id: 'sodero',         nome: 'Sodéro Bitencourt',  tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'torataro',       nome: 'Torataro Takitani',  tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  { id: 'valeria',        nome: 'Valéria Aparecida',  tabela: 'pre',           cor: 'vermelho', naoTem: [] },
+  // Tabelas por cor, que valem para várias escolas
+  { id: 'pre-vermelho',      nome: 'Pré-escolar vermelho',     tabela: 'pre',         cor: 'vermelho',     linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
+  { id: 'pre-azul-marinho',  nome: 'Pré-escolar azul-marinho', tabela: 'pre',         cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
+  { id: 'fund-azul-marinho', nome: 'Fundamental azul-marinho', tabela: 'fundamental', cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] }
+];
+
+// Fotos: 'escola/peça' ou 'tabela de cor/peça', como 'pre-vermelho/bermuda'. Exemplo: 'homera/camiseta': 'fotos/homera-camiseta.jpg'
+const FOTOS = {};
+
+// Medidas da camiseta em cm: [largura, altura]
+const MEDIDAS = {
+  '1':[25,35], '2':[30,38], '3':[34,40], '4':[35,42], '6':[38,48], '8':[40,52], '10':[45,57],
+  '12':[47,61], '14':[48,65], 'P':[50,68], 'M':[54,72], 'G':[57,74], 'GG':[61,77],
+  'G1':[66,81], 'G2':[70,84], 'G3':[74,87]
+};
