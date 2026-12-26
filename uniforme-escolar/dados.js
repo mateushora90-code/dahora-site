@@ -93,20 +93,20 @@ const TABELAS = {
     }
   },
   pre: {
-    grupos: [['1','2','3','4','6'], ['8','10','12']],
+    grupos: [['1','2'], ['3','4','6'], ['8','10','12']],
     precos: {
-      'camiseta':        [25, 30],
-      'camiseta-longa':  [30, 35],
-      'bermuda-tactel':  [30, 40],
-      'bermuda-helanca': [30, 40],
-      'short-saia':      [35, 45],
-      'short-ciclista':  [30, 40],
-      'calca-tactel':    [38, 48],
-      'calca-helanca':   [38, 48],
-      'calca-flanelada': [48, 58],
+      'camiseta':        [20, 25, 30], // 1 e 2 a R$ 20 por causa do panfleto "a partir de R$ 20"
+      'camiseta-longa':  [30, 30, 35],
+      'bermuda-tactel':  [30, 30, 40],
+      'bermuda-helanca': [30, 30, 40],
+      'short-saia':      [35, 35, 45],
+      'short-ciclista':  [30, 30, 40],
+      'calca-tactel':    [38, 38, 48],
+      'calca-helanca':   [38, 38, 48],
+      'calca-flanelada': [48, 48, 58],
       'calca-moletom':   false,
       'legging':         false,
-      'blusa-flanelada': [60, 75],
+      'blusa-flanelada': [60, 60, 75],
       'blusa-moletom':   false
     }
   }
