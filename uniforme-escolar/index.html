@@ -99,11 +99,13 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().tr
 const E=i=>ESCOLAS.find(e=>e.id===i),P=i=>PECAS.find(p=>p.id===i);
 const deCima=p=>p==='regata'||p.startsWith('camiseta');
 const F=p=>P(p).forma||p;
-const valores=(e,p)=>P(p).consulta?null:TABELAS[e.tabela].precos[P(p).precoDe||p];
-const existe=(e,p)=>!e.naoTem.includes(p)&&(!!valores(e,p)||!!P(p).consulta)&&((e.tem||[]).includes(p)||(P(p).exige||[]).every(q=>existe(e,q)));
+const valores=(e,p)=>TABELAS[e.tabela].precos[P(p).precoDe||p]||null;
+const consulta=(e,p)=>!!P(p).consulta&&TABELAS[e.tabela].precos[p]===undefined;
+const existe=(e,p)=>!e.naoTem.includes(p)&&(!!P(p).base||!!valores(e,p)||consulta(e,p))&&((e.tem||[]).includes(p)||(P(p).exige||[]).every(q=>existe(e,q)));
 const temPeca=(e,p)=>!!e&&!!P(p)&&!P(p).base&&existe(e,p)&&(!P(p).tecido||tabelaDe(e)[P(p).tecido]!=null);
-const tamOk=(e,t)=>TABELAS[e.tabela].grupos.some(g=>g.includes(t));
-const preco=(e,p,t)=>{const i=TABELAS[e.tabela].grupos.findIndex(g=>g.includes(t)),v=valores(e,p);return i<0||!v?null:v[i]};
+const preco=(e,p,t)=>{const i=TABELAS[e.tabela].grupos.findIndex(g=>g.includes(t)),v=valores(e,p);return i<0||!v?null:v[i]||null};
+const tamOk=(e,p,t)=>TABELAS[e.tabela].grupos.some(g=>g.includes(t))&&(consulta(e,p)||preco(e,p,t)!=null);
+const menor=v=>Math.min(...v.filter(x=>x));
 const valor=(e,p,t,q)=>{const v=preco(e,p,t);return v==null?'Valor sob consulta':R(v*q)};
 const propria=(e,p)=>!!e.propria&&!deCima(p);
 const corDe=(e,p)=>e.cor&&!deCima(p)?CORES[e.cor]:null;
@@ -117,7 +119,7 @@ const detalhes=(e,p)=>{const x=P(p),l=[],t=tabelaDe(e);
   const d=x.suplex?t.suplex:x.tecido?t[x.tecido]:'';if(d||e.visual)l.push(frase(d||e.visual));
   if(corDe(e,p))l.push('Cor '+(e.cor==='vermelho'?'vermelha':'azul-marinho')+', com uma listra branca.');
   if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');
-  if(x.consulta)l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
+  if(consulta(e,p))l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
 const fotoDe=(e,p)=>FOTOS[e.id+'/'+p]||(corDe(e,p)&&FOTOS[(e.tabela==='pre'?'pre-':'fund-')+e.cor+'/'+p]);
 let s={escola:null,itens:[],nome:'',tel:'',obs:''},aberta=null,tam=null,qtd=1,tm;
 const CATS=[['Camisetas',['camiseta','regata','camiseta-longa']],['Bermudas e shorts',['bermuda-tactel','bermuda-helanca','short-saia','short-ciclista']],['Calças',['calca-tactel','calca-helanca','calca-flanelada','calca-moletom','legging']],['Blusas',['blusa-flanelada','blusa-moletom']]];
@@ -140,9 +142,9 @@ const guia=(p,cor,t)=>{const m=MEDIDAS[p],v=m.tam[t],[[x1,x2,y],[y1,y2,x]]=SETAS
 <g font-size="8.5" font-weight="800"><text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" fill="${c}">${m.nomes[0]}${v&&!dentro?` ${v[0]} cm`:''}</text>${v&&dentro?`<text x="${(x1+x2)/2}" y="${y+12}" text-anchor="middle" fill="${c}" font-size="10">${v[0]} cm</text>`:''}<text x="${x+6}" y="${(y1+y2)/2}" fill="#111">${m.nomes[1]}</text>${v?`<text x="${x+6}" y="${(y1+y2)/2+12}" fill="#111" font-size="10">${v[1]} cm</text>`:''}</g></svg>`};
 const foto=(e,p)=>{const f=fotoDe(e,p);return f?`<img src="${esc(f)}" alt="${esc(nomeU(e,p))}, ${esc(e.nome)}">`:des(p,(corDe(e,p)||{}).hex||(propria(e,p)&&e.tom)||'#3a3a3a')};
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
-const carregar=d=>{if(!d)return;s={escola:E(d.escola)?d.escola:null,nome:d.nome||'',tel:d.tel||'',obs:d.obs||'',itens:(d.itens||[]).filter(i=>temPeca(E(i.e),i.p)&&tamOk(E(i.e),i.t)&&i.q>0)}};
+const carregar=d=>{if(!d)return;s={escola:E(d.escola)?d.escola:null,nome:d.nome||'',tel:d.tel||'',obs:d.obs||'',itens:(d.itens||[]).filter(i=>temPeca(E(i.e),i.p)&&tamOk(E(i.e),i.p,i.t)&&i.q>0)}};
 const nPecas=l=>l.reduce((a,i)=>a+i.q,0),pl=n=>n+(n===1?' peça':' peças');
-const aComb=()=>s.itens.some(i=>P(i.p).consulta);
+const aComb=()=>s.itens.some(i=>consulta(E(i.e),i.p));
 const total=l=>l.reduce((a,i)=>a+preco(E(i.e),i.p,i.t)*i.q,0);
 const porEscola=()=>[...new Set(s.itens.map(i=>i.e))].map(e=>[E(e),s.itens.filter(i=>i.e===e)]);
 function escolas(){
@@ -153,18 +155,18 @@ function vitrine(){
   const e=E(s.escola);if(!e)return;$('t2').innerHTML=`<small>${e.linha?'Serve para várias escolas':'Uniforme da escola'}</small>${esc(e.nome)}`;
   const cs=CATS.map(([n,l])=>[n,l.filter(p=>temPeca(e,p))]).filter(c=>c[1].length);
   $('tabs').innerHTML=cs.map(([n],i)=>`<button data-c="${i}">${n}</button>`).join('');
-  $('pecas').innerHTML=cs.map(([n,l])=>`<section><h2>${n}</h2><div class="gr">${l.map(p=>{const q=nPecas(s.itens.filter(i=>i.e===e.id&&i.p===p));return `<button class="pd" data-p="${p}"><span class="ph">${foto(e,p)}<span class="mais ${q?'n':''}" ${q?`aria-label="${q} no carrinho"`:'aria-hidden="true"'}>${q||'+'}</span></span><span class="tx"><b>${nomeU(e,p)}</b><small>${esc(P(p).desc)}${propria(e,p)?' Modelo só desta escola.':''}</small>${valores(e,p)?`a partir de <strong>${R(Math.min(...valores(e,p)))}</strong>`:'<strong>Valor sob consulta</strong>'}</span></button>`}).join('')}</div></section>`).join('');
+  $('pecas').innerHTML=cs.map(([n,l])=>`<section><h2>${n}</h2><div class="gr">${l.map(p=>{const q=nPecas(s.itens.filter(i=>i.e===e.id&&i.p===p));return `<button class="pd" data-p="${p}"><span class="ph">${foto(e,p)}<span class="mais ${q?'n':''}" ${q?`aria-label="${q} no carrinho"`:'aria-hidden="true"'}>${q||'+'}</span></span><span class="tx"><b>${nomeU(e,p)}</b><small>${esc(P(p).desc)}${propria(e,p)?' Modelo só desta escola.':''}</small>${valores(e,p)?`a partir de <strong>${R(menor(valores(e,p)))}</strong>`:'<strong>Valor sob consulta</strong>'}</span></button>`}).join('')}</div></section>`).join('');
 }
 function produto(){
   const e=E(s.escola),p=P(aberta),v=valores(e,p.id);
   $('prod').innerHTML=`<div class="foto">${foto(e,p.id)}</div><div class="dt"><h2 id="pn">${nomeU(e,p.id)}</h2><p class="mut">${esc(e.nome)}</p><p>${esc(p.desc)}</p>${detalhes(e,p.id).length?`<ul class="dl">${detalhes(e,p.id).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${fotoDe(e,p.id)?'':'<p class="leg">Desenho ilustrativo. A foto entra em breve.</p>'}</div><div class="tt"><h3>Escolha o tamanho</h3>${MEDIDAS[p.id]?'<button class="lk" data-medidas>Ver medidas</button>':''}</div>
-  ${(v?TABELAS[e.tabela].grupos:[[].concat(...TABELAS[e.tabela].grupos)]).map((g,i)=>`<div class="g"><strong>${v?R(v[i]):'Sob consulta'}</strong><div class="t">${g.map(t=>`<button data-t="${t}" aria-pressed="false" aria-label="Tamanho ${t}${v?', '+R(v[i]):''}">${t}</button>`).join('')}</div></div>`).join('')}${MEDIDAS[p.id]?`<div class="gm" id="gm"><h3>Guia de medidas</h3><div id="gd"></div><p class="mut">Pegue uma peça que já serve na criança, estique na mesa, meça e compare.</p><table><thead><tr><th>Tamanho</th>${MEDIDAS[p.id].nomes.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${[].concat(...TABELAS[e.tabela].grupos).filter(t=>MEDIDAS[p.id].tam[t]).map(t=>`<tr data-l="${t}"><th>${t}</th>${MEDIDAS[p.id].tam[t].map(n=>`<td>${n} cm</td>`).join('')}</tr>`).join('')}</tbody></table><p class="leg">As medidas podem variar 2 cm para mais ou para menos.</p></div>`:'<p class="med">Em dúvida no tamanho? Escreva na observação do pedido, que a gente te ajuda.</p>'}`;
+  ${(v?TABELAS[e.tabela].grupos:[[].concat(...TABELAS[e.tabela].grupos)]).map((g,i)=>v&&!v[i]?'':`<div class="g"><strong>${v?R(v[i]):'Sob consulta'}</strong><div class="t">${g.map(t=>`<button data-t="${t}" aria-pressed="false" aria-label="Tamanho ${t}${v?', '+R(v[i]):''}">${t}</button>`).join('')}</div></div>`).join('')}${MEDIDAS[p.id]?`<div class="gm" id="gm"><h3>Guia de medidas</h3><div id="gd"></div><p class="mut">Pegue uma peça que já serve na criança, estique na mesa, meça e compare.</p><table><thead><tr><th>Tamanho</th>${MEDIDAS[p.id].nomes.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${[].concat(...TABELAS[e.tabela].grupos).filter(t=>MEDIDAS[p.id].tam[t]&&tamOk(e,p.id,t)).map(t=>`<tr data-l="${t}"><th>${t}</th>${MEDIDAS[p.id].tam[t].map(n=>`<td>${n} cm</td>`).join('')}</tr>`).join('')}</tbody></table><p class="leg">As medidas podem variar 2 cm para mais ou para menos.</p></div>`:'<p class="med">Em dúvida no tamanho? Escreva na observação do pedido, que a gente te ajuda.</p>'}`;
   $('pe').innerHTML='<div class="q"><button data-q="-1" aria-label="Diminuir quantidade">−</button><output id="qt"></output><button data-q="1" aria-label="Aumentar quantidade">+</button></div><button class="pri" id="add"></button>';marca();
 }
 function marca(){
   for(const b of $('prod').querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===tam);
   if(MEDIDAS[aberta]){$('gd').innerHTML=guia(aberta,(corDe(E(s.escola),aberta)||{}).hex||'#3a3a3a',tam);for(const r of $('prod').querySelectorAll('[data-l]'))r.className=r.dataset.l===tam?'on':''}
-  $('qt').textContent=qtd;$('add').disabled=!tam;$('add').textContent=tam?(P(aberta).consulta?'Adicionar':`Adicionar ${valor(E(s.escola),aberta,tam,qtd)}`):'Escolha o tamanho';
+  $('qt').textContent=qtd;$('add').disabled=!tam;$('add').textContent=tam?(consulta(E(s.escola),aberta)?'Adicionar':`Adicionar ${valor(E(s.escola),aberta,tam,qtd)}`):'Escolha o tamanho';
 }
 const dig=t=>{const n=t.replace(/\D/g,'');return n.length>11&&n.startsWith('55')?n.slice(2):n.replace(/^0/,'')};
 const mTel=t=>{const n=dig(t).slice(0,11);if(n.length<3)return n;const r=n.slice(2),c=n.length>10?5:4;return `(${n.slice(0,2)}) ${r.slice(0,c)}${r.length>c?'-'+r.slice(c):''}`};

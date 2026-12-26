@@ -11,19 +11,19 @@ const LOJA = {
 
 // desc: texto que o cliente lê. precoDe: usa o preço dessa linha da tabela. exige: só aparece se a escola tiver essas peças.
 // base: linha da tabela de preço, não aparece para o cliente. tecido: só aparece se a escola usar esse tecido.
-// consulta: ainda sem preço, aparece como "valor sob consulta". Para dar preço, tire o consulta e ponha a peça em precos.
+// consulta: enquanto não tiver preço na tabela da escola, aparece como "valor sob consulta".
 const PECAS = [
   { id: 'camiseta',        nome: 'Camiseta',             desc: 'Camiseta de manga curta do uniforme da escola.' },
   { id: 'regata',          nome: 'Regata',               desc: 'Camiseta sem mangas do uniforme da escola.', precoDe: 'camiseta', exige: ['camiseta'] },
   { id: 'camiseta-longa',  nome: 'Camiseta manga longa', desc: 'Camiseta de manga comprida do uniforme da escola.' },
   { id: 'bermuda', nome: 'Bermuda', base: true },
-  { id: 'bermuda-tactel',  nome: 'Bermuda de tactel',    desc: 'Bermuda em tactel, tecido leve.', precoDe: 'bermuda', exige: ['bermuda'], tecido: 'tactel', forma: 'bermuda' },
-  { id: 'bermuda-helanca', nome: 'Bermuda de helanca',   desc: 'Bermuda em helanca, sem flanela.', precoDe: 'bermuda', exige: ['bermuda'], tecido: 'helanca', forma: 'bermuda' },
+  { id: 'bermuda-tactel',  nome: 'Bermuda de tactel',    desc: 'Bermuda em tactel, tecido leve.', exige: ['bermuda'], tecido: 'tactel', forma: 'bermuda' },
+  { id: 'bermuda-helanca', nome: 'Bermuda de helanca',   desc: 'Bermuda em helanca, sem flanela.', exige: ['bermuda'], tecido: 'helanca', forma: 'bermuda' },
   { id: 'short-saia',      nome: 'Short saia',           desc: 'Saia por fora com short por baixo.' },
-  { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo em suplex, modelo feminino.', precoDe: 'bermuda', exige: ['bermuda', 'short-saia'], suplex: true },
+  { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo em suplex, modelo feminino.', exige: ['bermuda', 'short-saia'], suplex: true },
   { id: 'calca', nome: 'Calça', base: true },
-  { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', precoDe: 'calca', exige: ['calca'], tecido: 'tactel', forma: 'calca' },
-  { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', precoDe: 'calca', exige: ['calca'], tecido: 'helanca', forma: 'calca' },
+  { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', exige: ['calca'], tecido: 'tactel', forma: 'calca' },
+  { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', exige: ['calca'], tecido: 'helanca', forma: 'calca' },
   { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'calca-frio' },
   { id: 'calca-moletom',   nome: 'Calça de moletom',     desc: 'Calça em moletom, só por encomenda.', consulta: true, exige: ['calca-flanelada'], forma: 'calca-frio' },
   { id: 'legging',         nome: 'Calça legging',        desc: 'Calça justa em suplex, modelo feminino.', consulta: true, exige: ['short-ciclista'], suplex: true },
@@ -36,42 +36,58 @@ const CORES = {
   'azul-marinho': { nome: 'azul-marinho', hex: '#16264f' }
 };
 
-// Cada preço fica na mesma ordem dos grupos de tamanho.
+// Cada preço fica na mesma ordem dos grupos de tamanho. 0 = não vende nesse tamanho. false = não vende a peça.
+// Peça que não está na lista e tem consulta aparece como "valor sob consulta".
 const TABELAS = {
   fundamental: {
-    grupos: [['6','8','10'], ['12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
+    grupos: [['6','8'], ['10','12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
     precos: {
       'camiseta':        [30, 35, 40, 45],
       'camiseta-longa':  [35, 40, 45, 50],
-      'bermuda':         [35, 38, 45, 50],
+      'bermuda-tactel':  [35, 38, 45, 50],
+      'bermuda-helanca': [35, 38, 45, 50],
       'short-saia':      [40, 45, 50, 55],
-      'calca':           [40, 45, 50, 60],
+      'short-ciclista':  [35, 38, 45, 50],
+      'calca-tactel':    [40, 45, 50, 60],
+      'calca-helanca':   [40, 45, 50, 60],
       'calca-flanelada': [50, 55, 60, 75],
       'blusa-flanelada': [70, 75, 80, 90]
     }
   },
   homera_ildete: {
-    grupos: [['6','8','10'], ['12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
+    grupos: [['6','8'], ['10','12','14'], ['P','M','G','GG'], ['G1','G2','G3']],
     precos: {
       'camiseta':        [30, 35, 40, 45],
       'camiseta-longa':  [35, 40, 45, 50],
-      'bermuda':         [40, 45, 50, 60],
-      'short-saia':      [45, 50, 55, 65],
-      'calca':           [50, 55, 60, 70],
-      'calca-flanelada': [55, 65, 75, 80],
-      'blusa-flanelada': [75, 80, 85, 95]
+      'bermuda-tactel':  [40, 45, 50, 60],
+      'bermuda-helanca': [40, 45, 50, 60],
+      'short-saia':      [50, 55, 0, 0],
+      'short-ciclista':  [40, 45, 55, 65],
+      'calca-tactel':    [50, 55, 65, 75],
+      'calca-helanca':   [50, 55, 65, 75],
+      'calca-flanelada': [60, 65, 75, 85],
+      'calca-moletom':   [70, 75, 85, 100],
+      'legging':         [60, 65, 75, 85],
+      'blusa-flanelada': [75, 80, 95, 105],
+      'blusa-moletom':   [85, 90, 105, 120]
     }
   },
   pre: {
-    grupos: [['1','2','3','4','6'], ['8','10'], ['12','14']],
+    grupos: [['1','2','3','4','6'], ['8','10','12']],
     precos: {
-      'camiseta':        [20, 25, 30],
-      'camiseta-longa':  [25, 30, 35],
-      'bermuda':         [25, 30, 35],
-      'short-saia':      [30, 35, 40],
-      'calca':           [30, 35, 40],
-      'calca-flanelada': [40, 45, 50],
-      'blusa-flanelada': [50, 57, 64]
+      'camiseta':        [25, 30],
+      'camiseta-longa':  [30, 35],
+      'bermuda-tactel':  [30, 40],
+      'bermuda-helanca': [30, 40],
+      'short-saia':      [35, 45],
+      'short-ciclista':  [30, 40],
+      'calca-tactel':    [38, 48],
+      'calca-helanca':   [38, 48],
+      'calca-flanelada': [48, 58],
+      'calca-moletom':   false,
+      'legging':         false,
+      'blusa-flanelada': [60, 75],
+      'blusa-moletom':   false
     }
   }
 };
