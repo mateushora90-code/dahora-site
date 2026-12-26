@@ -61,7 +61,7 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 .rol{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain}.pe{flex:none;border-top:1px solid var(--l);padding:12px 16px;background:#fff}
 .x{position:absolute;right:10px;top:10px;z-index:1;background:#fff;border-radius:99px;padding:4px 16px;font-weight:800;border:1px solid var(--l)}
 .foto{height:190px;background:var(--p)}.foto>*{width:100%;height:100%;display:block;object-fit:contain}
-.dt{padding:16px}.dt p{margin-top:5px}.leg{font-size:13px;color:var(--m)}
+.dt{padding:16px}.dt p{margin-top:5px}.dl{margin:6px 0 0;padding-left:18px}.leg{font-size:13px;color:var(--m)}
 .tt{background:#f2f2f2;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .g{display:flex;align-items:center;margin-inline:16px;padding:10px 0;border-bottom:1px solid var(--l)}.g>strong{width:86px;flex:none}
 .t{display:flex;flex-wrap:wrap}.t button{margin:3px 7px 3px 0;min-width:48px;border:2px solid var(--l);border-radius:10px;font-weight:800;padding:4px 8px;background:#fff}.t button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
@@ -97,16 +97,20 @@ const $=i=>document.getElementById(i),R=n=>'R$ '+n.toFixed(2).replace('.',','),K
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const E=i=>ESCOLAS.find(e=>e.id===i),P=i=>PECAS.find(p=>p.id===i);
+const deCima=p=>p==='regata'||p.startsWith('camiseta');
 const valores=(e,p)=>TABELAS[e.tabela].precos[P(p).precoDe||p];
 const temPeca=(e,p)=>!!e&&!!P(p)&&!e.naoTem.includes(p)&&!!valores(e,p)&&((e.tem||[]).includes(p)||(P(p).exige||[]).every(q=>temPeca(e,q)));
-const propria=(e,p)=>!!e.propria&&!p.startsWith('camiseta');
+const propria=(e,p)=>!!e.propria&&!deCima(p);
 const preco=(e,p,t)=>{const i=TABELAS[e.tabela].grupos.findIndex(g=>g.includes(t));return i<0?null:valores(e,p)[i]};
-const corDe=(e,p)=>e.cor&&!p.startsWith('camiseta')?CORES[e.cor]:null;
+const corDe=(e,p)=>e.cor&&!deCima(p)?CORES[e.cor]:null;
 const nomeP=(e,p)=>P(p).nome+(corDe(e,p)?` (${corDe(e,p).nome})`:propria(e,p)?' (modelo da escola)':'');
 const nomeU=(e,p)=>P(p).nome+(corDe(e,p)?` (${corDe(e,p).nome})`:'');
+const MALHAS={PP:'Malha PP (poliéster).',PV:'Malha PV (poliéster e viscose).'},ESTAMPAS={silk:'Estampa em silk.',DTF:'Estampa em DTF.','sublimação':'Estampa em sublimação, que não descasca.',bordado:'Emblema bordado.'};
+const detalhes=(e,p)=>{const x=P(p),l=[];if(deCima(p)){if(e.malha)l.push(MALHAS[e.malha]);if(e.estampa)l.push(ESTAMPAS[e.estampa])}
+else{if(e.tecido&&!x.moletom)l.push('Tecido: '+e.tecido+'.');if(corDe(e,p))l.push('Cor '+(e.cor==='vermelho'?'vermelha':'azul-marinho')+', com uma listra branca.');if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');if(e.detalhe)l.push(e.detalhe);if(x.moletom)l.push('Em moletom, só por encomenda. Pergunte o valor no WhatsApp.')}return l};
 const fotoDe=(e,p)=>FOTOS[e.id+'/'+p]||(corDe(e,p)&&FOTOS[(e.tabela==='pre'?'pre-':'fund-')+e.cor+'/'+p]);
 let s={escola:null,itens:[],nome:'',tel:'',obs:''},aberta=null,tam=null,qtd=1,tm;
-const CATS=[['Camisetas',['camiseta','camiseta-longa']],['Bermudas e shorts',['bermuda','short-saia','short-ciclista']],['Calças',['calca','calca-flanelada']],['Blusas',['blusa-flanelada']]];
+const CATS=[['Camisetas',['camiseta','regata','camiseta-longa']],['Bermudas e shorts',['bermuda','short-saia','short-ciclista']],['Calças',['calca','calca-flanelada']],['Blusas',['blusa-flanelada']]];
 const C='M38 22L50 17Q60 26 70 17L82 22',D={
 camiseta:C+'L104 42L92 57L83 50V104H37V50L28 57L16 42Z',
 'camiseta-longa':C+'L96 40L106 92L93 95L83 56V104H37V56L27 95L14 92L24 40Z',
@@ -115,10 +119,10 @@ bermuda:'M34 28H86L95 92H66L60 54L54 92H25Z',
 calca:'M39 14H81L89 108H68L60 48L52 108H31Z'};
 D['short-ciclista']='M40 28H80L86 78H64L60 50L56 78H34Z';D['calca-flanelada']=D.calca;D['blusa-flanelada']=D['camiseta-longa'];
 const X={camiseta:'M50 17Q60 33 70 17',bermuda:'M33 36H87M60 36V54','short-saia':'M36 41H84M48 41L41 93M72 41L79 93',calca:'M38 23H82M60 23V48'};
-X['camiseta-longa']=X.camiseta;X['short-ciclista']='M39 37H81M36 71H56M64 71H84';X['calca-flanelada']=X.calca+'M34 80L52 80M68 80L86 80';X['blusa-flanelada']='M50 17Q60 33 70 17M60 26V104M37 96H83';
+D.regata='M41 17H50Q60 40 70 17H79Q78 42 86 52V104H34V52Q42 42 41 17Z';X.regata='M34 97H86';X['camiseta-longa']=X.camiseta;X['short-ciclista']='M39 37H81M36 71H56M64 71H84';X['calca-flanelada']=X.calca+'M34 80L52 80M68 80L86 80';X['blusa-flanelada']='M50 17Q60 33 70 17M60 26V104M37 96H83';
 const des=(p,cor)=>`<svg viewBox="-14 -8 148 136" aria-hidden="true" style="background:var(--p)"><ellipse cx="60" cy="113" rx="42" ry="5" fill="#ecd67a"/><path d="${D[p]}" fill="${cor}" stroke="${cor}" stroke-width="3" stroke-linejoin="round"/><path d="${X[p]}" fill="none" stroke="#fff" stroke-width="2.2" opacity=".85"/></svg>`;
 const SETAS={camiseta:[[37,83,64],[17,104,110]],bermuda:[[34,86,20],[28,92,108]],'short-saia':[[38,82,24],[32,96,112]],'short-ciclista':[[40,80,20],[28,78,104]],calca:[[39,81,6],[14,108,102]]};
-SETAS['camiseta-longa']=SETAS.camiseta;SETAS['blusa-flanelada']=SETAS.camiseta;SETAS['calca-flanelada']=SETAS.calca;
+SETAS.regata=[[34,86,66],[17,104,110]];SETAS['camiseta-longa']=SETAS.camiseta;SETAS['blusa-flanelada']=SETAS.camiseta;SETAS['calca-flanelada']=SETAS.calca;
 // desenho com as setas: a primeira medida é deitada, a segunda em pé
 const guia=(p,cor,t)=>{const m=MEDIDAS[p],v=m.tam[t],[[x1,x2,y],[y1,y2,x]]=SETAS[p],dentro=y>30,c=dentro?'#fff':'#111';return `<svg viewBox="-6 -8 188 124" role="img" aria-label="Desenho da peça com ${m.nomes.join(' e ').toLowerCase()}"><path d="${D[p]}" fill="${cor}"/><path d="${X[p]}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
 <path d="M${x1+2} ${y}H${x2-2}M${x1+6} ${y-3}L${x1+2} ${y}L${x1+6} ${y+3}M${x2-6} ${y-3}L${x2-2} ${y}L${x2-6} ${y+3}" fill="none" stroke="${dentro?'#ffcc00':'#111'}" stroke-width="1.8"/>
@@ -142,7 +146,7 @@ function vitrine(){
 }
 function produto(){
   const e=E(s.escola),p=P(aberta),v=valores(e,p.id);
-  $('prod').innerHTML=`<div class="foto">${foto(e,p.id)}</div><div class="dt"><h2 id="pn">${nomeU(e,p.id)}</h2><p class="mut">${esc(e.nome)}</p><p>${esc(p.desc)}</p>${propria(e,p.id)?`<p>Peça personalizada, feita só para a escola ${esc(e.nome)}.</p>`:''}${fotoDe(e,p.id)?'':'<p class="leg">Desenho ilustrativo. A foto entra em breve.</p>'}</div><div class="tt"><h3>Escolha o tamanho</h3>${MEDIDAS[p.id]?'<button class="lk" data-medidas>Ver medidas</button>':''}</div>
+  $('prod').innerHTML=`<div class="foto">${foto(e,p.id)}</div><div class="dt"><h2 id="pn">${nomeU(e,p.id)}</h2><p class="mut">${esc(e.nome)}</p><p>${esc(p.desc)}</p>${detalhes(e,p.id).length?`<ul class="dl">${detalhes(e,p.id).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${fotoDe(e,p.id)?'':'<p class="leg">Desenho ilustrativo. A foto entra em breve.</p>'}</div><div class="tt"><h3>Escolha o tamanho</h3>${MEDIDAS[p.id]?'<button class="lk" data-medidas>Ver medidas</button>':''}</div>
   ${TABELAS[e.tabela].grupos.map((g,i)=>`<div class="g"><strong>${R(v[i])}</strong><div class="t">${g.map(t=>`<button data-t="${t}" aria-pressed="false" aria-label="Tamanho ${t}, ${R(v[i])}">${t}</button>`).join('')}</div></div>`).join('')}${MEDIDAS[p.id]?`<div class="gm" id="gm"><h3>Guia de medidas</h3><div id="gd"></div><p class="mut">Pegue uma peça que já serve na criança, estique na mesa, meça e compare.</p><table><thead><tr><th>Tamanho</th>${MEDIDAS[p.id].nomes.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${[].concat(...TABELAS[e.tabela].grupos).filter(t=>MEDIDAS[p.id].tam[t]).map(t=>`<tr data-l="${t}"><th>${t}</th>${MEDIDAS[p.id].tam[t].map(n=>`<td>${n} cm</td>`).join('')}</tr>`).join('')}</tbody></table><p class="leg">As medidas podem variar 2 cm para mais ou para menos.</p></div>`:'<p class="med">Em dúvida no tamanho? Escreva na observação do pedido, que a gente te ajuda.</p>'}`;
   $('pe').innerHTML='<div class="q"><button data-q="-1" aria-label="Diminuir quantidade">−</button><output id="qt"></output><button data-q="1" aria-label="Aumentar quantidade">+</button></div><button class="pri" id="add"></button>';marca();
 }
