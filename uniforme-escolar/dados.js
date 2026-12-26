@@ -3,7 +3,7 @@ const LOJA = {
   teste: true, // mude para false quando a página for para o ar
   whatsapp: '5512988319131',
   telefone: '(12) 98831-9131',
-  endereco: 'Av. Eliane Barbiere Soares, 459, Jd. Morumbi',
+  endereco: 'Av. Eliane Maria Barbiere Soares, 459, Jd. Morumbi',
   tabela: '2026',
   parcelas: 3,
   parcelaAcimaDe: 150
