@@ -103,9 +103,12 @@ const ESCOLAS = [
 // Fotos: 'escola/peça' ou 'tabela de cor/peça', como 'pre-vermelho/bermuda'. Exemplo: 'homera/camiseta': 'fotos/homera-camiseta.jpg'
 const FOTOS = {};
 
-// Medidas da camiseta em cm: [largura, altura]
+// Medidas em cm, por peça. nomes: o que cada número quer dizer, na ordem das setas do desenho.
+// Para outra peça, repita o bloco. Bermuda, shorts e calças usam nomes: ['Cintura', 'Comprimento'].
 const MEDIDAS = {
+  'camiseta': { nomes: ['Largura', 'Altura'], tam: {
   '1':[25,35], '2':[30,38], '3':[34,40], '4':[35,42], '6':[38,48], '8':[40,52], '10':[45,57],
   '12':[47,61], '14':[48,65], 'P':[50,68], 'M':[54,72], 'G':[57,74], 'GG':[61,77],
   'G1':[66,81], 'G2':[70,84], 'G3':[74,87]
+  } }
 };
