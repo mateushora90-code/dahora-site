@@ -95,9 +95,9 @@ const ESCOLAS = [
   { id: 'torataro',       nome: 'Torataro Takitani',  tabela: 'pre',           cor: 'vermelho', naoTem: [] },
   { id: 'valeria',        nome: 'Valéria Aparecida',  tabela: 'pre',           cor: 'vermelho', naoTem: [] },
   // Tabelas por cor, que valem para várias escolas
-  { id: 'pre-vermelho',      nome: 'Pré-escolar vermelho',     tabela: 'pre',         cor: 'vermelho',     linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
-  { id: 'pre-azul-marinho',  nome: 'Pré-escolar azul-marinho', tabela: 'pre',         cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
-  { id: 'fund-azul-marinho', nome: 'Fundamental azul-marinho', tabela: 'fundamental', cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] }
+  { id: 'pre-vermelho',      nome: 'Vermelhinho do pré-escolar', curto: 'Vermelhinho',  tabela: 'pre',         cor: 'vermelho',     linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
+  { id: 'pre-azul-marinho',  nome: 'Azul-marinho do pré-escolar', curto: 'Azul-marinho', tabela: 'pre',         cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] },
+  { id: 'fund-azul-marinho', nome: 'Azul-marinho do fundamental', curto: 'Azul-marinho', tabela: 'fundamental', cor: 'azul-marinho', linha: true, naoTem: ['camiseta', 'camiseta-longa'] }
 ];
 
 // Fotos: 'escola/peça' ou 'tabela de cor/peça', como 'pre-vermelho/bermuda'. Exemplo: 'homera/camiseta': 'fotos/homera-camiseta.jpg'
