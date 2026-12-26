@@ -9,18 +9,26 @@ const LOJA = {
   parcelaAcimaDe: 150
 };
 
-// desc: texto que o cliente lê ao abrir a peça.
-// precoDe: usa o preço de outra peça. exige: só aparece se a escola tiver essas peças.
+// desc: texto que o cliente lê. precoDe: usa o preço dessa linha da tabela. exige: só aparece se a escola tiver essas peças.
+// base: linha da tabela de preço, não aparece para o cliente. tecido: só aparece se a escola usar esse tecido.
+// consulta: ainda sem preço, aparece como "valor sob consulta". Para dar preço, tire o consulta e ponha a peça em precos.
 const PECAS = [
   { id: 'camiseta',        nome: 'Camiseta',             desc: 'Camiseta de manga curta do uniforme da escola.' },
   { id: 'regata',          nome: 'Regata',               desc: 'Camiseta sem mangas do uniforme da escola.', precoDe: 'camiseta', exige: ['camiseta'] },
   { id: 'camiseta-longa',  nome: 'Camiseta manga longa', desc: 'Camiseta de manga comprida do uniforme da escola.' },
-  { id: 'bermuda',         nome: 'Bermuda',              desc: 'Bermuda do uniforme escolar.' },
+  { id: 'bermuda', nome: 'Bermuda', base: true },
+  { id: 'bermuda-tactel',  nome: 'Bermuda de tactel',    desc: 'Bermuda em tactel, tecido leve.', precoDe: 'bermuda', exige: ['bermuda'], tecido: 'tactel', forma: 'bermuda' },
+  { id: 'bermuda-helanca', nome: 'Bermuda de helanca',   desc: 'Bermuda em helanca, sem flanela.', precoDe: 'bermuda', exige: ['bermuda'], tecido: 'helanca', forma: 'bermuda' },
   { id: 'short-saia',      nome: 'Short saia',           desc: 'Saia por fora com short por baixo.' },
-  { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo, modelo feminino.', precoDe: 'bermuda', exige: ['bermuda', 'short-saia'] },
-  { id: 'calca',           nome: 'Calça de helanca',     desc: 'Calça em helanca normal, mais leve.' },
-  { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Calça mais quente, flanelada por dentro.', moletom: true },
-  { id: 'blusa-flanelada', nome: 'Blusa de helanca flanelada', desc: 'Blusa de frio, flanelada por dentro.', moletom: true }
+  { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo em suplex, modelo feminino.', precoDe: 'bermuda', exige: ['bermuda', 'short-saia'], suplex: true },
+  { id: 'calca', nome: 'Calça', base: true },
+  { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', precoDe: 'calca', exige: ['calca'], tecido: 'tactel', forma: 'calca' },
+  { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', precoDe: 'calca', exige: ['calca'], tecido: 'helanca', forma: 'calca' },
+  { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'calca-frio' },
+  { id: 'calca-moletom',   nome: 'Calça de moletom',     desc: 'Calça em moletom, só por encomenda.', consulta: true, exige: ['calca-flanelada'], forma: 'calca-frio' },
+  { id: 'legging',         nome: 'Calça legging',        desc: 'Calça justa em suplex, modelo feminino.', consulta: true, exige: ['short-ciclista'], suplex: true },
+  { id: 'blusa-flanelada', nome: 'Blusa de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'blusa' },
+  { id: 'blusa-moletom',   nome: 'Blusa de moletom',     desc: 'Blusa em moletom, só por encomenda.', consulta: true, exige: ['blusa-flanelada'], forma: 'blusa' }
 ];
 
 const CORES = {
