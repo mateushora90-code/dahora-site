@@ -72,7 +72,7 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 .gp{border:1px solid var(--l);border-radius:14px;padding:12px 14px 4px;margin-top:14px}.gp .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--l)}.li i{width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--p)}.li i>*{width:100%;height:100%;display:block;object-fit:cover}.li b{line-height:1.2;display:block}
 .out{width:100%;border:2px dashed var(--v);border-radius:14px;font-weight:800;padding:12px;margin-top:14px}
-.f{margin-top:18px}.av{background:var(--p);border-radius:12px;padding:12px 14px;margin-top:18px}.er{color:var(--erro);font-weight:600;margin-top:5px}
+.f{margin-top:18px}.sd{margin:24px 0 2px;font-size:20px}.av{background:var(--p);border-radius:12px;padding:12px 14px;margin-top:18px}.er{color:var(--erro);font-weight:600;margin-top:5px}
 #msg{white-space:pre-wrap;background:#f2f2f2;border-radius:10px;padding:12px;font-size:15px;overflow-wrap:anywhere;margin-top:8px}summary{font-weight:600;padding:10px 0;cursor:pointer}
 .tot{display:flex;justify-content:space-between;font-size:21px;font-weight:900}#zap{display:block;text-align:center;text-decoration:none;color:inherit;margin-top:10px}
 @media(max-height:700px){.foto{height:120px}.dt{padding:10px 16px}.dt p{margin-top:2px}.tt{padding-block:6px}}
@@ -82,8 +82,10 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 <div class="mod" id="dc" role="dialog" aria-modal="true" aria-labelledby="cn" hidden><div class="pan" tabindex="-1"><button class="x" data-fecha>Fechar</button><div class="cab"><h2 id="cn">Seu carrinho</h2><p class="mut">Sem pagamento por aqui</p></div>
 <div class="rol"><div id="itens"></div><div id="cheio"><button class="out" id="outra">Tenho outro filho em outra escola</button>
 <p class="av"><b>Isto ainda não é uma compra.</b> É um pedido para a gente conferir o que tem pronto. Nada é cobrado aqui e as peças ainda não estão reservadas. O que não tiver pronto pode ser encomendado.</p>
-<div class="f"><label for="nome">Nome e sobrenome</label><input id="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Maria Silva" aria-describedby="erro"><p class="er" id="erro" role="alert" hidden>Escreva seu nome e sobrenome. Sem o sobrenome não dá para enviar.</p></div>
-<div class="f"><label for="tel2">WhatsApp para contato</label><input id="tel2" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(12) 90000-0000" aria-describedby="erroT"><p class="er" id="erroT" role="alert" hidden>Escreva o número com DDD.</p></div>
+<h3 class="sd">Seus dados</h3><p class="mut">Precisamos dos três para separar o seu pedido e te responder.</p>
+<div class="f"><label for="nome">Nome</label><input id="nome" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Ex.: Maria" aria-required="true" aria-describedby="erro"><p class="er" id="erro" role="alert" hidden>Escreva seu nome.</p></div>
+<div class="f"><label for="sobre">Sobrenome</label><input id="sobre" autocomplete="family-name" autocapitalize="words" maxlength="60" placeholder="Ex.: da Silva" aria-required="true" aria-describedby="erroS"><p class="er" id="erroS" role="alert" hidden>Escreva seu sobrenome.</p></div>
+<div class="f"><label for="tel2">WhatsApp com DDD</label><input id="tel2" aria-required="true" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(12) 90000-0000" aria-describedby="erroT"><p class="er" id="erroT" role="alert" hidden>Escreva o celular com DDD.</p></div>
 <div class="f"><label for="obs">Observação (se quiser)</label><textarea id="obs" rows="2" maxlength="300" placeholder="Ex.: estou em dúvida entre o 8 e o 10"></textarea></div>
 <details class="f"><summary>Ver a mensagem que será enviada</summary><div id="msg"></div></details>
 <button class="lk" id="limpar">Esvaziar carrinho</button></div></div>
@@ -123,7 +125,7 @@ const detalhes=(e,p)=>{const x=P(p),l=[],t=tabelaDe(e);
   if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');
   if(consulta(e,p))l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
 const fotoDe=(e,p)=>FOTOS[e.id+'/'+p]||(corDe(e,p)&&FOTOS[(e.tabela==='pre'?'pre-':'fund-')+e.cor+'/'+p]);
-let s={escola:null,itens:[],nome:'',tel:'',obs:''},aberta=null,tam=null,qtd=1,tm;
+let s={escola:null,itens:[],nome:'',sobre:'',tel:'',obs:''},aberta=null,tam=null,qtd=1,tm;
 const CATS=[['Camisetas',['camiseta','regata','camiseta-longa']],['Bermudas e shorts',['bermuda-tactel','bermuda-helanca','short-saia','short-ciclista']],['Calças',['calca-tactel','calca-helanca','calca-flanelada','legging']],['Blusas',['blusa-flanelada']]];
 const C='M38 22L50 17Q60 26 70 17L82 22',D={
 camiseta:C+'L104 42L92 57L83 50V104H37V50L28 57L16 42Z',
@@ -144,7 +146,7 @@ const guia=(p,cor,t)=>{const m=MEDIDAS[p],v=m.tam[t],[[x1,x2,y],[y1,y2,x]]=SETAS
 <g font-size="8.5" font-weight="800"><text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" fill="${c}">${m.nomes[0]}${v&&!dentro?` ${v[0]} cm`:''}</text>${v&&dentro?`<text x="${(x1+x2)/2}" y="${y+12}" text-anchor="middle" fill="${c}" font-size="10">${v[0]} cm</text>`:''}<text x="${x+6}" y="${(y1+y2)/2}" fill="#111">${m.nomes[1]}</text>${v?`<text x="${x+6}" y="${(y1+y2)/2+12}" fill="#111" font-size="10">${v[1]} cm</text>`:''}</g></svg>`};
 const foto=(e,p)=>{const f=fotoDe(e,p);return f?`<img src="${esc(f)}" alt="${esc(nomeU(e,p))}, ${esc(e.nome)}">`:des(p,(corDe(e,p)||{}).hex||(propria(e,p)&&e.tom)||'#3a3a3a')};
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
-const carregar=d=>{if(!d)return;s={escola:E(d.escola)?d.escola:null,nome:d.nome||'',tel:d.tel||'',obs:d.obs||'',itens:(d.itens||[]).filter(i=>temPeca(E(i.e),i.p)&&tamOk(E(i.e),i.p,i.t)&&i.q>0)}};
+const carregar=d=>{if(!d)return;const nv=(d.nome||'').trim().split(/\s+/);s={escola:E(d.escola)?d.escola:null,nome:d.sobre===undefined?nv[0]:d.nome||'',sobre:d.sobre===undefined?nv.slice(1).join(' '):d.sobre,tel:d.tel||'',obs:d.obs||'',itens:(d.itens||[]).filter(i=>temPeca(E(i.e),i.p)&&tamOk(E(i.e),i.p,i.t)&&i.q>0)}};
 const nPecas=l=>l.reduce((a,i)=>a+i.q,0),pl=n=>n+(n===1?' peça':' peças');
 const aComb=()=>s.itens.some(i=>consulta(E(i.e),i.p));
 const total=l=>l.reduce((a,i)=>a+preco(E(i.e),i.p,i.t)*i.q,0);
@@ -174,9 +176,9 @@ function marca(){
 }
 const dig=t=>{const n=t.replace(/\D/g,'');return n.length>11&&n.startsWith('55')?n.slice(2):n.replace(/^0/,'')};
 const mTel=t=>{const n=dig(t).slice(0,11);if(n.length<3)return n;const r=n.slice(2),c=n.length>10?5:4;return `(${n.slice(0,2)}) ${r.slice(0,c)}${r.length>c?'-'+r.slice(c):''}`};
-const nomeOk=()=>s.nome.trim().split(/\s+/).filter(p=>p.replace(/[^\p{L}]/gu,'').length>1&&!/^(d[aeo]s?|di|du|del)$/i.test(p)).length>1,telOk=()=>/^[1-9][1-9](9\d{8}|[2-5]\d{7})$/.test(dig(s.tel));
-function mensagem(){return [LOJA.teste?'*TESTE: pedido de uniforme escolar*':'*Pedido de uniforme escolar*','Nome: '+(s.nome.trim()||'...'),'WhatsApp: '+(s.tel||'...'),...porEscola().flatMap(([e,l])=>['',`*${e.linha?'Tabela':'Escola'}: ${e.nome}*`,...l.map(i=>`${i.q}x ${nomeP(e,i.p)}, tam. ${i.t}: ${valor(e,i.p,i.t,i.q).replace('Valor sob consulta','valor a combinar')}`)]),'',`*Total previsto: ${R(total(s.itens))}${aComb()?' + peças a combinar':''}*`,'Pedido para conferência. Ainda não é uma compra.',...(s.obs.trim()?['','Obs.: '+s.obs.trim()]:[])].join('\n')}
-function envio(){$('msg').textContent=mensagem();$('zap').href=nomeOk()&&telOk()?'https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagem()):'#carrinho'}
+const pal=x=>x.trim().split(/\s+/).some(p=>p.replace(/[^\p{L}]/gu,'').length>1&&!/^(d[aeo]s?|di|du|del)$/i.test(p)),nomeOk=()=>pal(s.nome),sobreOk=()=>pal(s.sobre),telOk=()=>/^[1-9][1-9]9\d{8}$/.test(dig(s.tel))&&!/(\d)\1{7}$/.test(dig(s.tel)),nomeT=()=>(s.nome.trim()+' '+s.sobre.trim()).replace(/\s+/g,' ').trim();
+function mensagem(){return [LOJA.teste?'*TESTE: pedido de uniforme escolar*':'*Pedido de uniforme escolar*','Nome: '+(nomeT()||'...'),'WhatsApp: '+(s.tel||'...'),...porEscola().flatMap(([e,l])=>['',`*${e.linha?'Tabela':'Escola'}: ${e.nome}*`,...l.map(i=>`${i.q}x ${nomeP(e,i.p)}, tam. ${i.t}: ${valor(e,i.p,i.t,i.q).replace('Valor sob consulta','valor a combinar')}`)]),'',`*Total previsto: ${R(total(s.itens))}${aComb()?' + peças a combinar':''}*`,'Pedido para conferência. Ainda não é uma compra.',...(s.obs.trim()?['','Obs.: '+s.obs.trim()]:[])].join('\n')}
+function envio(){$('msg').textContent=mensagem();$('zap').href=nomeOk()&&sobreOk()&&telOk()?'https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagem()):'#carrinho'}
 function carrinho(){
   const n=nPecas(s.itens),v=total(s.itens);$('bar').hidden=!n;$('cheio').hidden=$('pec').hidden=!n;
   $('total').textContent=R(v);$('barT').textContent=`${pl(n)}, ${R(v)}`;$('cart2').textContent=n?`Carrinho (${n})`:'Carrinho';
@@ -207,15 +209,16 @@ for(const d of[$('dp'),$('dc')]){d.addEventListener('keydown',e=>{if(e.key==='Es
 $('itens').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){ir(b.dataset.m,1);return}const {k,d}=b.dataset,i=s.itens[k];i.q=Math.min(99,i.q+ +d);if(i.q<1)s.itens.splice(k,1);mudou();($('itens').querySelector(`[data-k="${k}"][data-d="${d}"]`)||$('dc').querySelector('[data-fecha]')).focus()};
 $('outra').onclick=()=>ir('',1);
 $('nome').oninput=e=>{s.nome=e.target.value;$('erro').hidden=true;salvar();envio()};
+$('sobre').oninput=e=>{s.sobre=e.target.value;$('erroS').hidden=true;salvar();envio()};
 $('tel2').oninput=e=>{const i=e.target;if(i.selectionStart===i.value.length&&e.inputType!=='deleteContentBackward')i.value=mTel(i.value);s.tel=i.value;$('erroT').hidden=true;salvar();envio()};
 $('tel2').onblur=e=>{s.tel=e.target.value=mTel(e.target.value);salvar();envio()};
 $('obs').oninput=e=>{s.obs=e.target.value;salvar();envio()};
-$('zap').onclick=e=>{const n=nomeOk(),t=telOk();$('erro').hidden=n;$('erroT').hidden=t;if(!n||!t){e.preventDefault();$(n?'tel2':'nome').focus();return}$('pos').hidden=false};
+$('zap').onclick=e=>{const n=nomeOk(),b=sobreOk(),t=telOk();$('erro').hidden=n;$('erroS').hidden=b;$('erroT').hidden=t;if(!n||!b||!t){e.preventDefault();$('pos').hidden=true;const c=$(!n?'nome':!b?'sobre':'tel2');c.focus();c.parentNode.scrollIntoView({block:'center'});return}$('pos').hidden=false};
 $('limpar').onclick=()=>{s.itens=[];s.obs=$('obs').value='';$('pos').hidden=true;mudou()};
 $('end').textContent=LOJA.endereco;$('tel').textContent=LOJA.telefone;
 const hot=window.claude&&window.claude.hot;let d=null;try{d=JSON.parse(localStorage.getItem(K))}catch{}
 try{carregar(d||((hot||{}).data||{}).s)}catch{}
-$('tst').hidden=!LOJA.teste;$('nome').value=s.nome;$('tel2').value=s.tel;$('obs').value=s.obs;escolas();carrinho();rota(location.hash.slice(1));
+$('tst').hidden=!LOJA.teste;$('nome').value=s.nome;$('sobre').value=s.sobre;$('tel2').value=s.tel;$('obs').value=s.obs;escolas();carrinho();rota(location.hash.slice(1));
 if(hot&&hot.snapshot)hot.snapshot(()=>({s}));
 }
 </script></body></html>
