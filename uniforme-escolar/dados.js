@@ -26,7 +26,7 @@ const PECAS = [
   { id: 'calca', nome: 'Calça', base: true },
   { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', exige: ['calca'], tecido: 'tactel', forma: 'calca', bolsoAdulto: true },
   { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', exige: ['calca'], tecido: 'helanca', forma: 'calca', bolsoAdulto: true },
-  { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'calca-frio' },
+  { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'calca-frio', bolsoAdulto: true },
   { id: 'legging',         nome: 'Calça legging',        desc: 'Calça justa em suplex, modelo feminino.', consulta: true, exige: ['short-ciclista'], semBolso: true },
   { id: 'blusa-flanelada', nome: 'Blusa de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'blusa' }
 ];
@@ -112,13 +112,13 @@ const TABELAS = {
 // tom: cor do desenho provisório. visual: cor e listras. blusa: texto só da blusa, quando é diferente.
 // logoCoxa: peças com logo na coxa. logoPeito: blusa com logo no peito.
 // tecidos: tecidos da bermuda e da calça. As escolas com cor usam os da tabela daquela cor.
-// semTam: tamanhos que a escola não vende em uma peça. bolsoFlanelada: calça flanelada com bolso no adulto.
+// semTam: tamanhos que a escola não vende em uma peça. bolsoTodos: bolso em todos os tamanhos.
 // naoTem: peças que a escola não usa. Exemplo: naoTem: ['short-saia']
 const BAIXO = ['bermuda-tactel', 'bermuda-helanca', 'short-saia', 'short-ciclista', 'calca-tactel', 'calca-helanca', 'calca-flanelada', 'legging'];
 const ESCOLAS = [
-  { id: 'candelaria', nome: 'Candelária', tabela: 'a_partir_do_12', cor: null, propria: true, malha: 'PV', estampa: 'silk', tom: '#16264f', visual: 'Azul-marinho com uma listra laranja', logoCoxa: BAIXO, bolsoFlanelada: true, tecidos: ['tactel', 'helanca'], naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
+  { id: 'candelaria', nome: 'Candelária', tabela: 'a_partir_do_12', cor: null, propria: true, malha: 'PV', estampa: 'silk', tom: '#16264f', visual: 'Azul-marinho com uma listra laranja', logoCoxa: BAIXO, bolsoTodos: true, tecidos: ['tactel', 'helanca'], naoTem: ['short-saia', 'blusa-flanelada'], tem: ['short-ciclista'] },
   { id: 'homera', nome: 'Homera', tabela: 'homera_ildete', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com faixa azul-céu e duas listras brancas', logoCoxa: BAIXO.filter(p => p !== 'calca-flanelada'), blusa: 'Azul-marinho com parte branca e faixa azul-céu, estampa no peito e nas costas', tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
-  { id: 'ildete', nome: 'Ildete', tabela: 'homera_ildete', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com uma listra vermelha', logoCoxa: BAIXO.filter(p => p !== 'calca-flanelada' && p !== 'short-saia'), tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
+  { id: 'ildete', nome: 'Ildete', tabela: 'homera_ildete', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com uma listra vermelha', logoCoxa: BAIXO, blusa: 'Azul-marinho com uma listra vermelha e logo', tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
   { id: 'luzia-levina', nome: 'Luzia Levina', tabela: 'fundamental', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com uma listra branca', logoCoxa: BAIXO, logoPeito: true, tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
   { id: 'malba', nome: 'Malba', tabela: 'fundamental', cor: null, propria: true, malha: 'PV', estampa: 'DTF', tom: '#6b1a2b', visual: 'Bordô com listra branca', tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
   { id: 'maria-de-melo', nome: 'Maria de Melo', tabela: 'fundamental', cor: null, propria: true, malha: 'PP', estampa: 'sublimação', tom: '#16264f', visual: 'Azul-marinho com listra branca', logoCoxa: BAIXO, logoPeito: true, tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: [] },
@@ -140,7 +140,7 @@ const ESCOLAS = [
   // Tabelas por cor, que valem para várias escolas
   { id: 'pre-vermelho',      nome: 'Vermelhinho do pré-escolar', curto: 'Vermelhinho',  tabela: 'pre',         cor: 'vermelho',     linha: true, tecidos: ['helanca'], naoTem: ['camiseta', 'camiseta-longa', 'short-ciclista'] },
   { id: 'pre-azul-marinho',  nome: 'Azul-marinho do pré-escolar', curto: 'Azul-marinho', tabela: 'pre',         cor: 'azul-marinho', linha: true, tecidos: ['tactel', 'helanca'], naoTem: ['camiseta', 'camiseta-longa', 'short-ciclista'] },
-  { id: 'fund-azul-marinho', nome: 'Azul-marinho do fundamental', curto: 'Azul-marinho', tabela: 'fundamental', cor: 'azul-marinho', linha: true, tecidos: ['tactel', 'helanca'], naoTem: ['camiseta', 'camiseta-longa'] }
+  { id: 'fund-azul-marinho', nome: 'Azul-marinho do fundamental', curto: 'Azul-marinho', tabela: 'fundamental', cor: 'azul-marinho', linha: true, tecidos: ['tactel', 'helanca'], semTam: { 'short-saia': ['14'] }, naoTem: ['camiseta', 'camiseta-longa'] }
 ];
 
 // Fotos: 'escola/peça' ou 'tabela de cor/peça', como 'pre-vermelho/bermuda'. Exemplo: 'homera/camiseta': 'fotos/homera-camiseta.jpg'
@@ -155,3 +155,6 @@ const MEDIDAS = {
   'G1':[66,81], 'G2':[70,84], 'G3':[74,87]
   } }
 };
+// A medida da camiseta vale também para a regata e a manga longa.
+MEDIDAS['regata'] = MEDIDAS['camiseta'];
+MEDIDAS['camiseta-longa'] = MEDIDAS['camiseta'];

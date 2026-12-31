@@ -116,9 +116,9 @@ const tabelaDe=e=>e.linha||!e.cor?e:E((e.tabela==='pre'?'pre-':'fund-')+e.cor);
 const detalhes=(e,p)=>{const x=P(p),l=[],t=tabelaDe(e);
   if(deCima(p)){if(e.malha)l.push(MALHAS[e.malha]);if(e.estampa)l.push(ESTAMPAS[e.estampa]);return l}
   const blusa=p==='blusa-flanelada',adulto=TABELAS[e.tabela].grupos.some(g=>g.includes('P'));
-  if(e.visual)l.push((blusa&&e.blusa||e.visual)+((e.logoCoxa||[]).includes(p)?' e logo na coxa':blusa&&e.logoPeito?' e logo no peito':'')+'.');
+  if(e.visual)l.push((blusa&&e.blusa||e.visual)+((e.logoCoxa||[]).includes(p)?(e.visual.includes(' e ')?', logo na coxa':' e logo na coxa'):blusa&&e.logoPeito?' e logo no peito':'')+'.');
   if(corDe(e,p))l.push('Cor '+(e.cor==='vermelho'?'vermelha':'azul-marinho')+', com uma listra branca.');
-  if(x.bolsoAdulto||p==='calca-flanelada'&&e.bolsoFlanelada)l.push(adulto?'Bolsos só nos tamanhos adultos (P em diante). Até o 14 é sem bolso.':'Sem bolso.');
+  if(x.bolsoAdulto)l.push(e.bolsoTodos?'Com bolsos.':adulto?'Bolsos só nos tamanhos adultos (P em diante). Até o 14 é sem bolso.':'Sem bolso.');
   else if(x.semBolso)l.push('Sem bolso.');else if(blusa)l.push(adulto?'Com bolsos.':'Sem bolso.');
   if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');
   if(consulta(e,p))l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
