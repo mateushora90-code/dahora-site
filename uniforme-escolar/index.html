@@ -82,7 +82,7 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 <div class="mod" id="dc" role="dialog" aria-modal="true" aria-labelledby="cn" hidden><div class="pan" tabindex="-1"><button class="x" data-fecha>Fechar</button><div class="cab"><h2 id="cn">Seu carrinho</h2><p class="mut">Sem pagamento por aqui</p></div>
 <div class="rol"><div id="itens"></div><div id="cheio"><button class="out" id="outra">Tenho outro filho em outra escola</button>
 <p class="av"><b>Isto ainda não é uma compra.</b> É um pedido para a gente conferir o que tem pronto. Nada é cobrado aqui e as peças ainda não estão reservadas. O que não tiver pronto pode ser encomendado.</p>
-<div class="f"><label for="nome">Nome e sobrenome</label><input id="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Maria Silva" aria-describedby="erro"><p class="er" id="erro" role="alert" hidden>Escreva seu nome e sobrenome.</p></div>
+<div class="f"><label for="nome">Nome e sobrenome</label><input id="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Maria Silva" aria-describedby="erro"><p class="er" id="erro" role="alert" hidden>Escreva seu nome e sobrenome. Sem o sobrenome não dá para enviar.</p></div>
 <div class="f"><label for="tel2">WhatsApp para contato</label><input id="tel2" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(12) 90000-0000" aria-describedby="erroT"><p class="er" id="erroT" role="alert" hidden>Escreva o número com DDD.</p></div>
 <div class="f"><label for="obs">Observação (se quiser)</label><textarea id="obs" rows="2" maxlength="300" placeholder="Ex.: estou em dúvida entre o 8 e o 10"></textarea></div>
 <details class="f"><summary>Ver a mensagem que será enviada</summary><div id="msg"></div></details>
@@ -174,9 +174,9 @@ function marca(){
 }
 const dig=t=>{const n=t.replace(/\D/g,'');return n.length>11&&n.startsWith('55')?n.slice(2):n.replace(/^0/,'')};
 const mTel=t=>{const n=dig(t).slice(0,11);if(n.length<3)return n;const r=n.slice(2),c=n.length>10?5:4;return `(${n.slice(0,2)}) ${r.slice(0,c)}${r.length>c?'-'+r.slice(c):''}`};
-const nomeOk=()=>s.nome.trim().split(/\s+/).filter(p=>p.replace(/[^\p{L}]/gu,'').length>1).length>1,telOk=()=>/^[1-9][1-9](9\d{8}|[2-5]\d{7})$/.test(dig(s.tel));
+const nomeOk=()=>s.nome.trim().split(/\s+/).filter(p=>p.replace(/[^\p{L}]/gu,'').length>1&&!/^(d[aeo]s?|di|du|del)$/i.test(p)).length>1,telOk=()=>/^[1-9][1-9](9\d{8}|[2-5]\d{7})$/.test(dig(s.tel));
 function mensagem(){return [LOJA.teste?'*TESTE: pedido de uniforme escolar*':'*Pedido de uniforme escolar*','Nome: '+(s.nome.trim()||'...'),'WhatsApp: '+(s.tel||'...'),...porEscola().flatMap(([e,l])=>['',`*${e.linha?'Tabela':'Escola'}: ${e.nome}*`,...l.map(i=>`${i.q}x ${nomeP(e,i.p)}, tam. ${i.t}: ${valor(e,i.p,i.t,i.q).replace('Valor sob consulta','valor a combinar')}`)]),'',`*Total previsto: ${R(total(s.itens))}${aComb()?' + peças a combinar':''}*`,'Pedido para conferência. Ainda não é uma compra.',...(s.obs.trim()?['','Obs.: '+s.obs.trim()]:[])].join('\n')}
-function envio(){$('msg').textContent=mensagem();$('zap').href='https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagem())}
+function envio(){$('msg').textContent=mensagem();$('zap').href=nomeOk()&&telOk()?'https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagem()):'#carrinho'}
 function carrinho(){
   const n=nPecas(s.itens),v=total(s.itens);$('bar').hidden=!n;$('cheio').hidden=$('pec').hidden=!n;
   $('total').textContent=R(v);$('barT').textContent=`${pl(n)}, ${R(v)}`;$('cart2').textContent=n?`Carrinho (${n})`:'Carrinho';
