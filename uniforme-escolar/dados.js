@@ -10,6 +10,7 @@ const LOJA = {
 };
 
 // desc: texto que o cliente lê. precoDe: usa o preço dessa linha da tabela. exige: só aparece se a escola tiver essas peças.
+// bolsoAdulto: bolso só nos tamanhos adultos (P em diante); até o 14 não tem.
 // base: linha da tabela de preço, não aparece para o cliente. tecido: só aparece se a escola usar esse tecido.
 // consulta: enquanto não tiver preço na tabela da escola, aparece como "valor sob consulta".
 const PECAS = [
@@ -22,13 +23,11 @@ const PECAS = [
   { id: 'short-saia',      nome: 'Short saia',           desc: 'Saia por fora com short por baixo.' },
   { id: 'short-ciclista',  nome: 'Short ciclista',       desc: 'Short justo em suplex, modelo feminino.', exige: ['bermuda', 'short-saia'], suplex: true },
   { id: 'calca', nome: 'Calça', base: true },
-  { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', exige: ['calca'], tecido: 'tactel', forma: 'calca' },
-  { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', exige: ['calca'], tecido: 'helanca', forma: 'calca' },
+  { id: 'calca-tactel',    nome: 'Calça de tactel',      desc: 'Calça em tactel, sem forro.', exige: ['calca'], tecido: 'tactel', forma: 'calca', bolsoAdulto: true },
+  { id: 'calca-helanca',   nome: 'Calça de helanca',     desc: 'Calça em helanca, sem flanela por dentro.', exige: ['calca'], tecido: 'helanca', forma: 'calca', bolsoAdulto: true },
   { id: 'calca-flanelada', nome: 'Calça de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'calca-frio' },
-  { id: 'calca-moletom',   nome: 'Calça de moletom',     desc: 'Calça em moletom, só por encomenda.', consulta: true, exige: ['calca-flanelada'], forma: 'calca-frio' },
   { id: 'legging',         nome: 'Calça legging',        desc: 'Calça justa em suplex, modelo feminino.', consulta: true, exige: ['short-ciclista'], suplex: true },
-  { id: 'blusa-flanelada', nome: 'Blusa de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'blusa' },
-  { id: 'blusa-moletom',   nome: 'Blusa de moletom',     desc: 'Blusa em moletom, só por encomenda.', consulta: true, exige: ['blusa-flanelada'], forma: 'blusa' }
+  { id: 'blusa-flanelada', nome: 'Blusa de helanca flanelada', desc: 'Flanelada por dentro, quentinha como um moletom.', forma: 'blusa' }
 ];
 
 const CORES = {
@@ -51,10 +50,8 @@ const TABELAS = {
       'calca-tactel':    [38, 48, 58, 68],
       'calca-helanca':   [38, 48, 58, 68],
       'calca-flanelada': [48, 58, 68, 78],
-      'calca-moletom':   [58, 68, 78, 88],
       'legging':         [48, 58, 68, 78],
-      'blusa-flanelada': [60, 75, 85, 95],
-      'blusa-moletom':   [70, 85, 95, 105]
+      'blusa-flanelada': [60, 75, 85, 95]
     }
   },
   // Candelária, Matarazzo, Naked e Sesi: só do 12 para cima
@@ -69,9 +66,7 @@ const TABELAS = {
       'calca-tactel':    [55, 65, 75],
       'calca-helanca':   [55, 65, 75],
       'calca-flanelada': [65, 75, 85],
-      'calca-moletom':   false,
-      'legging':         [65, 75, 85],
-      'blusa-moletom':   false
+      'legging':         [65, 75, 85]
     }
   },
   homera_ildete: {
@@ -86,10 +81,8 @@ const TABELAS = {
       'calca-tactel':    [50, 55, 65, 75],
       'calca-helanca':   [50, 55, 65, 75],
       'calca-flanelada': [60, 65, 75, 85],
-      'calca-moletom':   [70, 75, 85, 100],
       'legging':         [60, 65, 75, 85],
-      'blusa-flanelada': [75, 80, 95, 105],
-      'blusa-moletom':   [85, 90, 105, 120]
+      'blusa-flanelada': [75, 80, 95, 105]
     }
   },
   pre: {
@@ -104,10 +97,8 @@ const TABELAS = {
       'calca-tactel':    [38, 38, 48],
       'calca-helanca':   [38, 38, 48],
       'calca-flanelada': [48, 48, 58],
-      'calca-moletom':   false,
       'legging':         false,
-      'blusa-flanelada': [60, 60, 75],
-      'blusa-moletom':   false
+      'blusa-flanelada': [60, 60, 75]
     }
   }
 };

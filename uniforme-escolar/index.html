@@ -114,15 +114,17 @@ const nomeU=(e,p)=>P(p).nome+(corDe(e,p)?` (${corDe(e,p).nome})`:'');
 const MALHAS={PP:'Malha PP (poliéster).',PV:'Malha PV (poliéster e viscose).'},ESTAMPAS={silk:'Estampa em silk.',DTF:'Estampa em DTF.','sublimação':'Estampa em sublimação, que não descasca.',bordado:'Emblema bordado.'};
 const tabelaDe=e=>e.linha||!e.cor?e:E((e.tabela==='pre'?'pre-':'fund-')+e.cor);
 const frase=x=>x[0].toUpperCase()+x.slice(1)+'.';
+const semBolso=x=>x.replace(/, dois bolsos e /,' e ').replace(/ e dois bolsos/,'');
 const detalhes=(e,p)=>{const x=P(p),l=[],t=tabelaDe(e);
   if(deCima(p)){if(e.malha)l.push(MALHAS[e.malha]);if(e.estampa)l.push(ESTAMPAS[e.estampa]);return l}
-  const d=x.suplex?t.suplex:x.tecido?t[x.tecido]:'';if(d||e.visual)l.push(frase(d||e.visual));
+  let d=x.suplex?t.suplex:x.tecido?t[x.tecido]:'';if(d&&x.bolsoAdulto)d=semBolso(d);if(d||e.visual)l.push(frase(d||e.visual));
+  if(x.bolsoAdulto)l.push(tamOk(e,p,'P')?'Bolsos só nos tamanhos adultos (P em diante). Até o 14 é sem bolso.':'Sem bolso.');
   if(corDe(e,p))l.push('Cor '+(e.cor==='vermelho'?'vermelha':'azul-marinho')+', com uma listra branca.');
   if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');
   if(consulta(e,p))l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
 const fotoDe=(e,p)=>FOTOS[e.id+'/'+p]||(corDe(e,p)&&FOTOS[(e.tabela==='pre'?'pre-':'fund-')+e.cor+'/'+p]);
 let s={escola:null,itens:[],nome:'',tel:'',obs:''},aberta=null,tam=null,qtd=1,tm;
-const CATS=[['Camisetas',['camiseta','regata','camiseta-longa']],['Bermudas e shorts',['bermuda-tactel','bermuda-helanca','short-saia','short-ciclista']],['Calças',['calca-tactel','calca-helanca','calca-flanelada','calca-moletom','legging']],['Blusas',['blusa-flanelada','blusa-moletom']]];
+const CATS=[['Camisetas',['camiseta','regata','camiseta-longa']],['Bermudas e shorts',['bermuda-tactel','bermuda-helanca','short-saia','short-ciclista']],['Calças',['calca-tactel','calca-helanca','calca-flanelada','legging']],['Blusas',['blusa-flanelada']]];
 const C='M38 22L50 17Q60 26 70 17L82 22',D={
 camiseta:C+'L104 42L92 57L83 50V104H37V50L28 57L16 42Z',
 'camiseta-longa':C+'L96 40L106 92L93 95L83 56V104H37V56L27 95L14 92L24 40Z',
