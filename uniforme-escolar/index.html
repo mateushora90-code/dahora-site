@@ -21,18 +21,19 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 </style></head><body>
 <style>
 #tst{background:var(--a);text-align:center;font-weight:800;padding:8px 16px;font-size:15px}
-.top{background:var(--v);color:#fff}.top img{display:block;width:min(220px,58vw);height:auto}
-.top .in{padding-block:20px 26px}.top h1{margin-top:20px}.top p{margin-top:8px;max-width:44ch}
-.top input{margin-top:16px;border-color:#fff;color:var(--ink);max-width:520px;display:block}
+.top{background:var(--a);color:var(--ink)}.lg{background:var(--v);color:#fff}.lg .in{display:flex;align-items:center;justify-content:space-between;padding-block:12px}.lg img{display:block;width:150px;height:auto}.lg b{font-size:14px;line-height:1.15;text-align:right;color:var(--a)}
+.cha{padding-block:18px 16px}.cha p{margin-top:8px;max-width:46ch;font-weight:600}
+.cha input{margin-top:14px;border-color:var(--v);color:var(--ink);max-width:520px;display:block}
+.ir{display:flex;max-width:520px;margin-top:10px}.ir button{flex:1;background:var(--v);color:#fff;font-weight:800;border-radius:10px}.ir button+button{margin-left:10px}
 .esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:10px 0 26px}
 .esc button{display:flex;align-items:center;text-align:left;border:1px solid var(--l);border-radius:14px;padding:10px;font-weight:800;line-height:1.2;background:#fff}
 .esc button:hover{border-color:var(--v)}.esc i{flex:none;margin-right:10px;width:42px;height:42px;border-radius:10px;overflow:hidden}
-.nao a{color:inherit;font-weight:800}.esc small{display:block;font-weight:400;font-size:13px;color:var(--m);margin-top:2px}.esc svg{display:block;width:100%;height:100%}#v1 .cat{padding-top:24px;padding-bottom:90px}
+.nao a{color:inherit;font-weight:800}.esc small{display:block;font-weight:400;font-size:13px;color:var(--m);margin-top:2px}.esc svg{display:block;width:100%;height:100%}#v1 .cat{padding-top:20px;padding-bottom:28px}#v1 h2{scroll-margin-top:14px}
 </style>
-<p id="tst" hidden>Página em teste. Preços e peças ainda vão mudar.</p><div id="v1"><header class="top"><div class="in"><img src="/uniforme-escolar/logo.png" width="640" height="176" alt="Da Hora Camisetas & Uniformes"><h1 id="t1" tabindex="-1">Uniforme escolar</h1><p>Escolha a escola do seu filho para ver as peças. Dá para pôr mais de uma escola no mesmo carrinho.</p><input id="busca" type="search" placeholder="Buscar escola" aria-label="Buscar escola" autocomplete="off"></div></header>
+<p id="tst" hidden>Página em teste. Preços e peças ainda vão mudar.</p><div id="v1"><header class="top"><div class="lg"><div class="in"><img src="/uniforme-escolar/logo.png" width="640" height="176" alt="Da Hora Camisetas & Uniformes"><b>Uniforme<br>escolar</b></div></div><div class="in cha"><h1 id="t1" tabindex="-1">Qual é a escola do seu filho?</h1><p>Monte o pedido aqui e mande pelo WhatsApp. A gente confere o que tem pronto e te responde.</p><input id="busca" type="search" placeholder="Digite o nome da escola" aria-label="Buscar escola" autocomplete="off"><div class="ir"><button data-ir="g-pre">Pré-escola</button><button data-ir="g-fund">Fundamental</button></div></div></header>
 <style>.avh{background:var(--p);padding-block:16px}.avh ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:n}.avh li{display:flex;align-items:center;counter-increment:n}.avh li::before{margin-right:10px;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--v);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}@media(min-width:700px){.avh ol{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
-<div class="avh"><div class="in"><h2>Aqui você faz o pedido, não a compra</h2><ol><li>Você escolhe as peças e envia.</li><li>A gente confere o que tem pronto.</li><li>A gente te responde, e só então você confirma.</li></ol></div></div>
-<main class="in cat" id="escolas"></main></div>
+<main class="in cat" id="escolas"></main>
+<div class="avh"><div class="in"><h2>Como funciona</h2><ol><li>Escolha as peças e os tamanhos.</li><li>Mande o pedido pelo WhatsApp.</li><li>A gente confere e te responde. Só aí você fecha a compra.</li></ol></div></div></div>
 <style>
 .nav{position:-webkit-sticky;position:sticky;top:0;z-index:2;background:var(--v);color:#fff}.nav .in{display:flex;align-items:center;padding-block:8px}
 .nav button{color:#fff}.nav h1{margin:0 10px;font-size:20px;flex:1;line-height:1.15}.nav h1 small{display:block;font-size:13px;font-weight:400}
@@ -80,7 +81,7 @@ label{font-weight:800;display:block;margin-bottom:5px}.mut{color:var(--m)}
 </style>
 <div class="mod" id="dp" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="pan" tabindex="-1"><button class="x" data-fecha>Fechar</button><div class="rol" id="prod"></div><div class="pe ad" id="pe"></div></div></div>
 <div class="mod" id="dc" role="dialog" aria-modal="true" aria-labelledby="cn" hidden><div class="pan" tabindex="-1"><button class="x" data-fecha>Fechar</button><div class="cab"><h2 id="cn">Seu carrinho</h2><p class="mut">Sem pagamento por aqui</p></div>
-<div class="rol"><div id="itens"></div><div id="cheio"><button class="out" id="outra">Tenho outro filho em outra escola</button>
+<div class="rol"><div id="itens"></div><div id="cheio"><button class="out" id="outra">Adicionar outra escola</button>
 <p class="av"><b>Isto ainda não é uma compra.</b> É um pedido para a gente conferir o que tem pronto. Nada é cobrado aqui e as peças ainda não estão reservadas. O que não tiver pronto pode ser encomendado.</p>
 <h3 class="sd">Seus dados</h3><p class="mut">Precisamos dos três para separar o seu pedido e te responder.</p>
 <div class="f"><label for="nome">Nome</label><input id="nome" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Ex.: Maria" aria-required="true" aria-describedby="erro"><p class="er" id="erro" role="alert" hidden>Escreva seu nome.</p></div>
@@ -152,7 +153,7 @@ const aComb=()=>s.itens.some(i=>consulta(E(i.e),i.p));
 const total=l=>l.reduce((a,i)=>a+preco(E(i.e),i.p,i.t)*i.q,0);
 const porEscola=()=>[...new Set(s.itens.map(i=>i.e))].map(e=>[E(e),s.itens.filter(i=>i.e===e)]);
 function escolas(){
-  const b=norm($('busca').value),bl=(t,pre)=>{const l=ESCOLAS.filter(e=>(e.tabela==='pre')===pre&&norm(e.nome).includes(b)).sort((x,y)=>(y.linha?1:0)-(x.linha?1:0));return l.length?`<h2>${t}</h2><div class="esc">${l.map(e=>`<button data-e="${e.id}"><i>${des(e.linha?'bermuda':'camiseta',e.linha?CORES[e.cor].hex:'#3a3a3a')}</i><span>${esc(e.curto||e.nome)}${e.linha?'<small>Bermuda, short, calça e blusa</small>':''}</span></button>`).join('')}</div>`:''};
+  const b=norm($('busca').value),bl=(t,pre)=>{const l=ESCOLAS.filter(e=>(e.tabela==='pre')===pre&&norm(e.nome).includes(b)).sort((x,y)=>(y.linha?1:0)-(x.linha?1:0));return l.length?`<h2 id="${pre?'g-pre':'g-fund'}" tabindex="-1">${t}</h2><div class="esc">${l.map(e=>`<button data-e="${e.id}"><i>${des(e.linha?'bermuda':'camiseta',e.linha?CORES[e.cor].hex:'#3a3a3a')}</i><span>${esc(e.curto||e.nome)}${e.linha?'<small>Bermuda, short, calça e blusa</small>':''}</span></button>`).join('')}</div>`:''};
   $('escolas').innerHTML=(bl('Pré-escolas',true)+bl('Fundamental',false)||'<p>Não achamos essa escola na lista.</p>')+`<p class="nao">Não achou a escola? <a href="https://wa.me/${LOJA.whatsapp}" target="_blank" rel="noopener">Chame a gente no WhatsApp ${LOJA.telefone}</a></p>`;
 }
 function vitrine(){
@@ -208,6 +209,7 @@ $('pe').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset
 for(const d of[$('dp'),$('dc')]){d.addEventListener('keydown',e=>{if(e.key==='Escape')return fechar();if(e.key!=='Tab')return;const f=[...d.querySelectorAll('button,a,input,textarea,summary')].filter(x=>x.offsetParent&&!x.disabled),u=f[f.length-1],at=document.activeElement;if(e.shiftKey&&(at===f[0]||!f.includes(at))){e.preventDefault();u.focus()}else if(!e.shiftKey&&at===u){e.preventDefault();f[0].focus()}});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-fecha]'))fechar()})}
 $('itens').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){ir(b.dataset.m,1);return}const {k,d}=b.dataset,i=s.itens[k];i.q=Math.min(99,i.q+ +d);if(i.q<1)s.itens.splice(k,1);mudou();($('itens').querySelector(`[data-k="${k}"][data-d="${d}"]`)||$('dc').querySelector('[data-fecha]')).focus()};
 $('outra').onclick=()=>ir('',1);
+document.querySelector('.ir').onclick=e=>{const d=e.target.dataset.ir;if(!d)return;if($('busca').value){$('busca').value='';escolas()}$(d).scrollIntoView();$(d).focus({preventScroll:true})};
 $('nome').oninput=e=>{s.nome=e.target.value;$('erro').hidden=true;salvar();envio()};
 $('sobre').oninput=e=>{s.sobre=e.target.value;$('erroS').hidden=true;salvar();envio()};
 $('tel2').oninput=e=>{const i=e.target;if(i.selectionStart===i.value.length&&e.inputType!=='deleteContentBackward')i.value=mTel(i.value);s.tel=i.value;$('erroT').hidden=true;salvar();envio()};
