@@ -102,8 +102,8 @@ const F=p=>P(p).forma||p;
 const valores=(e,p)=>TABELAS[e.tabela].precos[P(p).precoDe||p]||null;
 const consulta=(e,p)=>!!P(p).consulta&&TABELAS[e.tabela].precos[p]===undefined;
 const existe=(e,p)=>!e.naoTem.includes(p)&&(!!P(p).base||!!valores(e,p)||consulta(e,p))&&((e.tem||[]).includes(p)||(P(p).exige||[]).every(q=>existe(e,q)));
-const temPeca=(e,p)=>!!e&&!!P(p)&&!P(p).base&&existe(e,p)&&(!P(p).tecido||tabelaDe(e)[P(p).tecido]!=null);
-const preco=(e,p,t)=>{const i=TABELAS[e.tabela].grupos.findIndex(g=>g.includes(t)),v=valores(e,p);return i<0||!v?null:v[i]||null};
+const temPeca=(e,p)=>!!e&&!!P(p)&&!P(p).base&&existe(e,p)&&(!P(p).tecido||(tabelaDe(e).tecidos||[]).includes(P(p).tecido));
+const preco=(e,p,t)=>{const i=TABELAS[e.tabela].grupos.findIndex(g=>g.includes(t)),v=valores(e,p);return i<0||!v||((e.semTam||{})[p]||[]).includes(t)?null:v[i]||null};
 const tamOk=(e,p,t)=>TABELAS[e.tabela].grupos.some(g=>g.includes(t))&&(consulta(e,p)||preco(e,p,t)!=null);
 const menor=v=>Math.min(...v.filter(x=>x));
 const valor=(e,p,t,q)=>{const v=preco(e,p,t);return v==null?'Valor sob consulta':R(v*q)};
@@ -113,13 +113,13 @@ const nomeP=(e,p)=>P(p).nome+(corDe(e,p)?` (${corDe(e,p).nome})`:propria(e,p)?' 
 const nomeU=(e,p)=>P(p).nome+(corDe(e,p)?` (${corDe(e,p).nome})`:'');
 const MALHAS={PP:'Malha PP (poliéster).',PV:'Malha PV (poliéster e viscose).'},ESTAMPAS={silk:'Estampa em silk.',DTF:'Estampa em DTF.','sublimação':'Estampa em sublimação, que não descasca.',bordado:'Emblema bordado.'};
 const tabelaDe=e=>e.linha||!e.cor?e:E((e.tabela==='pre'?'pre-':'fund-')+e.cor);
-const frase=x=>x[0].toUpperCase()+x.slice(1)+'.';
-const semBolso=x=>x.replace(/, dois bolsos e /,' e ').replace(/ e dois bolsos/,'');
 const detalhes=(e,p)=>{const x=P(p),l=[],t=tabelaDe(e);
   if(deCima(p)){if(e.malha)l.push(MALHAS[e.malha]);if(e.estampa)l.push(ESTAMPAS[e.estampa]);return l}
-  let d=x.suplex?t.suplex:x.tecido?t[x.tecido]:'';if(d&&x.bolsoAdulto)d=semBolso(d);if(d||e.visual)l.push(frase(d||e.visual));
-  if(x.bolsoAdulto)l.push(tamOk(e,p,'P')?'Bolsos só nos tamanhos adultos (P em diante). Até o 14 é sem bolso.':'Sem bolso.');
+  const blusa=p==='blusa-flanelada',adulto=TABELAS[e.tabela].grupos.some(g=>g.includes('P'));
+  if(e.visual)l.push((blusa&&e.blusa||e.visual)+((e.logoCoxa||[]).includes(p)?' e logo na coxa':blusa&&e.logoPeito?' e logo no peito':'')+'.');
   if(corDe(e,p))l.push('Cor '+(e.cor==='vermelho'?'vermelha':'azul-marinho')+', com uma listra branca.');
+  if(x.bolsoAdulto||p==='calca-flanelada'&&e.bolsoFlanelada)l.push(adulto?'Bolsos só nos tamanhos adultos (P em diante). Até o 14 é sem bolso.':'Sem bolso.');
+  else if(x.semBolso)l.push('Sem bolso.');else if(blusa)l.push(adulto?'Com bolsos.':'Sem bolso.');
   if(propria(e,p))l.push('Peça personalizada, feita só para a escola '+e.nome+'.');
   if(consulta(e,p))l.push('Coloque no carrinho, que a gente te passa o valor no WhatsApp.');return l};
 const fotoDe=(e,p)=>FOTOS[e.id+'/'+p]||(corDe(e,p)&&FOTOS[(e.tabela==='pre'?'pre-':'fund-')+e.cor+'/'+p]);
@@ -160,7 +160,7 @@ function vitrine(){
   $('pecas').innerHTML=cs.map(([n,l])=>`<section><h2>${n}</h2><div class="gr">${l.map(p=>{const q=nPecas(s.itens.filter(i=>i.e===e.id&&i.p===p));return `<button class="pd" data-p="${p}"><span class="ph">${foto(e,p)}<span class="mais ${q?'n':''}" ${q?`aria-label="${q} no carrinho"`:'aria-hidden="true"'}>${q||'+'}</span></span><span class="tx"><b>${nomeU(e,p)}</b><small>${esc(P(p).desc)}${propria(e,p)?' Modelo só desta escola.':''}</small>${valores(e,p)?`a partir de <strong>${R(menor(valores(e,p)))}</strong>`:'<strong>Valor sob consulta</strong>'}</span></button>`}).join('')}</div></section>`).join('');
 }
 // junta os tamanhos que têm o mesmo preço numa linha só
-const linhas=(e,v)=>{const l=[];TABELAS[e.tabela].grupos.forEach((g,i)=>{const p=v?v[i]:null,u=l[l.length-1];if(v&&!p)return;if(u&&u.p===p)u.g=u.g.concat(g);else l.push({p,g})});return l};
+const linhas=(e,v)=>{const l=[];TABELAS[e.tabela].grupos.forEach((g,i)=>{const p=v?v[i]:null,u=l[l.length-1];if(v&&!p)return;g=g.filter(t=>tamOk(e,aberta,t));if(!g.length)return;if(u&&u.p===p)u.g=u.g.concat(g);else l.push({p,g})});return l};
 function produto(){
   const e=E(s.escola),p=P(aberta),v=valores(e,p.id);
   $('prod').innerHTML=`<div class="foto">${foto(e,p.id)}</div><div class="dt"><h2 id="pn">${nomeU(e,p.id)}</h2><p class="mut">${esc(e.nome)}</p><p>${esc(p.desc)}</p>${detalhes(e,p.id).length?`<ul class="dl">${detalhes(e,p.id).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${fotoDe(e,p.id)?'':'<p class="leg">Desenho ilustrativo. A foto entra em breve.</p>'}</div><div class="tt"><h3>Escolha o tamanho</h3>${MEDIDAS[p.id]?'<button class="lk" data-medidas>Ver medidas</button>':''}</div>
